@@ -19,8 +19,8 @@ from device_utils import (
     rslrl_brax_wrapper_jax_device_rank,
 )
 
-import jax
 import torch
+import jax
 from mujoco_playground import registry, wrapper_torch
 from rsl_rl.runners import OnPolicyRunner
 
