@@ -10,7 +10,7 @@ while pgrep -f "train.py --exp_name num_envs_2048" >/dev/null; do sleep 30; done
 cd logs && rm -f /content/results.zip
 for d in */; do
   d=${d%/}
-  last=$(ls "$d"/model_*.pt | sort -t_ -k2 -n | tail -1)
+  last=$(ls "$d"/model_*.pt | awk -F'model_' '{print $2+0, $0}' | sort -n | tail -1 | cut -d' ' -f2)
   zip -q -r /content/results.zip "$d" -x "$d/model_*.pt" "$d/git/*"
   zip -q /content/results.zip "$last"
 done
