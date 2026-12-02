@@ -1,0 +1,11 @@
+{
+  "exp_name": "baseline",
+  "command": "python3 train.py --exp_name baseline",
+  "code_changes": [],
+  "final_mean_reward": 1423.71,
+  "tb_tag": "Train/mean_reward",
+  "sr": "10/10",
+  "grasps": "10/10",
+  "checkpoint": "model_1000.pt",
+  "train_seconds": 4311.0
+}
