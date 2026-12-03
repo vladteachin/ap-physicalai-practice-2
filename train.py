@@ -109,6 +109,19 @@ def main():
     # RSL-RL 3.x Logger обращается к env.cfg, которого нет в RSLRLBraxWrapper
     brax_env.cfg = {}
 
+    nan_rewards = [0]
+    env_step = brax_env.step
+
+    def step_with_nan_rewards_zeroed(actions):
+        obs, rewards, dones, extras = env_step(actions)
+        bad = torch.isnan(rewards)
+        if bad.any():
+            nan_rewards[0] += int(bad.sum())
+            rewards = torch.nan_to_num(rewards, nan=0.0)
+        return obs, rewards, dones, extras
+
+    brax_env.step = step_with_nan_rewards_zeroed
+
     cfg_dict = build_runner_cfg(raw_env.observation_size)
     if args.learning_rate is not None:
         cfg_dict["algorithm"]["learning_rate"] = args.learning_rate
@@ -157,6 +170,7 @@ def main():
         "learning_rate": cfg_dict["algorithm"]["learning_rate"],
         "reward_scales": {k: float(v) for k, v in env_cfg.reward_config.scales.items()},
         "code_changes": code_changes,
+        "nan_rewards_zeroed": nan_rewards[0],
         "train_seconds": round(elapsed, 1),
     }
     with open(os.path.join(log_dir, "summary.json"), "w") as f:
