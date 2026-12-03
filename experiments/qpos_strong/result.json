@@ -1,0 +1,13 @@
+{
+  "exp_name": "qpos_strong",
+  "command": "python3 train.py --exp_name qpos_strong --reward_scale robot_target_qpos=30.0",
+  "code_changes": [
+    "env_cfg.reward_config.scales.robot_target_qpos = 30.0"
+  ],
+  "final_mean_reward": 4533.66,
+  "tb_tag": "Train/mean_reward",
+  "sr": "0/10",
+  "grasps": "0/10",
+  "checkpoint": "model_1000.pt",
+  "train_seconds": 3859.9
+}
