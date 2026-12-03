@@ -1,0 +1,11 @@
+{
+  "exp_name": "num_envs_2048",
+  "command": "python3 train.py --exp_name num_envs_2048 --num_envs 2048",
+  "code_changes": [],
+  "final_mean_reward": 687.36,
+  "tb_tag": "Train/mean_reward",
+  "sr": "0/10",
+  "grasps": "0/10",
+  "checkpoint": "model_1000.pt",
+  "train_seconds": 2344.2
+}
