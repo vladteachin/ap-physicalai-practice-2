@@ -1,0 +1,20 @@
+{
+  "exp_name": "box_target_strong",
+  "num_envs": 4096,
+  "max_iters": 1001,
+  "seed": 1,
+  "device": "cuda:0",
+  "learning_rate": 0.001,
+  "reward_scales": {
+    "box_target": 40.0,
+    "gripper_box": 4.0,
+    "no_floor_collision": 0.25,
+    "robot_target_qpos": 0.3
+  },
+  "code_changes": [
+    "env_cfg.reward_config.scales.box_target = 40.0"
+  ],
+  "nan_rewards_zeroed": 0,
+  "resumed_from": null,
+  "train_seconds": 4458.5
+}
