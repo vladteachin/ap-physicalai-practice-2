@@ -142,6 +142,7 @@ def main():
     if args.resume:
         print(f"Загрузка чекпоинта: {args.resume}")
         runner.load(args.resume, map_location=device)
+        print(f"Продолжаю с итерации {runner.current_learning_iteration}")
 
     print("=" * 60)
     print("  Начинаю обучение...")
@@ -171,6 +172,7 @@ def main():
         "reward_scales": {k: float(v) for k, v in env_cfg.reward_config.scales.items()},
         "code_changes": code_changes,
         "nan_rewards_zeroed": nan_rewards[0],
+        "resumed_from": args.resume,
         "train_seconds": round(elapsed, 1),
     }
     with open(os.path.join(log_dir, "summary.json"), "w") as f:
