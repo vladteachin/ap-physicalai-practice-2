@@ -2,6 +2,7 @@ import argparse
 import csv
 import json
 import os
+import re
 
 import matplotlib
 
@@ -9,6 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ORDER = ["baseline", "num_envs_2048", "box_target_strong", "qpos_strong", "learning_rate_3e-4"]
+COLORS = dict(zip(ORDER, ["tab:blue", "tab:orange", "tab:green", "tab:red", "tab:purple"]))
 
 
 def parse_args():
@@ -27,6 +29,8 @@ def load(root):
         res = json.load(open(os.path.join(d, "result.json"), encoding="utf-8"))
         with open(os.path.join(d, "mean_reward.csv")) as f:
             curve = [(int(r["iteration"]), float(r["mean_reward"])) for r in csv.DictReader(f)]
+        inf = open(os.path.join(d, "inference.txt"), encoding="utf-8").read()
+        res["inference_reward"] = float(re.search(r"средняя награда ([\d.]+)", inf).group(1))
         rows.append((res, curve))
     return rows
 
@@ -35,8 +39,8 @@ def table(rows):
     base = rows[0][0]
     b_rew = base["final_mean_reward"]
     b_sr = int(base["sr"].split("/")[0])
-    lines = ["| Эксперимент | Изменения в коде | Команда запуска | mean_reward | SR | Δ mean_reward | Δ SR | Время |",
-             "|---|---|---|---:|---:|---:|---:|---:|"]
+    lines = ["| Эксперимент | Изменения в коде | Команда запуска | mean_reward | Награда на инференсе | SR | Δ mean_reward | Δ SR | Время |",
+             "|---|---|---|---:|---:|---:|---:|---:|---:|"]
     for res, _ in rows:
         sr = int(res["sr"].split("/")[0])
         change = "<br>".join(f"`{c}`" for c in res["code_changes"]) or "—"
@@ -45,7 +49,7 @@ def table(rows):
         else:
             d_rew = f"{res['final_mean_reward'] - b_rew:+.2f} ({(res['final_mean_reward'] - b_rew) / abs(b_rew) * 100:+.0f}%)"
             d_sr = f"{sr - b_sr:+d}"
-        lines.append(f"| `{res['exp_name']}` | {change} | `{res['command']}` | {res['final_mean_reward']:.2f} | {res['sr']} | {d_rew} | {d_sr} | {res['train_seconds'] / 60:.1f} мин |")
+        lines.append(f"| `{res['exp_name']}` | {change} | `{res['command']}` | {res['final_mean_reward']:.2f} | {res['inference_reward']:.2f} | {res['sr']} | {d_rew} | {d_sr} | {res['train_seconds'] / 60:.1f} мин |")
     return "\n".join(lines)
 
 
@@ -56,7 +60,8 @@ def plot(rows, out):
         for res, curve in rows:
             if res["exp_name"] in skip:
                 continue
-            ax.plot([s for s, _ in curve], [v for _, v in curve], label=res["exp_name"], linewidth=1.2)
+            ax.plot([s for s, _ in curve], [v for _, v in curve], label=res["exp_name"], linewidth=1.2,
+                    color=COLORS.get(res["exp_name"]))
         ax.set_xlabel("итерация")
         ax.set_ylabel("mean_reward")
         ax.grid(alpha=0.3)

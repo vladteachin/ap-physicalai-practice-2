@@ -1,0 +1,17 @@
+{
+  "exp_name": "learning_rate_3e-4",
+  "command": "python3 train.py --exp_name learning_rate_3e-4 --learning_rate 3e-4 (итерации 0–400), затем python3 train.py --exp_name learning_rate_3e-4 --learning_rate 3e-4 --resume logs/learning_rate_3e-4/model_400.pt --max_iters 601 (400–1000)",
+  "code_changes": [
+    "cfg_dict[\"algorithm\"][\"learning_rate\"] = 0.0003"
+  ],
+  "final_mean_reward": 1319.78,
+  "tb_tag": "Train/mean_reward",
+  "sr": "10/10",
+  "grasps": "10/10",
+  "checkpoint": "model_1000.pt",
+  "train_seconds": 4430.4,
+  "train_seconds_parts": [
+    1705.0,
+    2725.4
+  ]
+}
